@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">GCP compliance baseline architecture</title>
+  <desc id="desc">Organization and folder hierarchy on the left, organization policy and Security Command Center control planes across the top, audit log sink flow into WORM storage and BigQuery on the right, and the Assured Workloads FedRAMP boundary at the bottom.</desc>
+
+  <defs>
+    <style>
+      .fnt   { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .h1    { font-size: 25px; font-weight: 700; fill: #0f1720; }
+      .sub   { font-size: 13.5px; fill: #55616e; }
+      .zone  { font-size: 12px; font-weight: 700; fill: #55616e; letter-spacing: 1.4px; }
+      .box   { font-size: 13.5px; font-weight: 600; fill: #16212b; }
+      .small { font-size: 11.5px; fill: #5d6976; }
+      .tiny  { font-size: 10.5px; fill: #6d7883; }
+      .lbl   { font-size: 11px; font-weight: 600; fill: #48545f; }
+      .flow  { fill: none; stroke: #8b98a5; stroke-width: 1.7; }
+      .flow-strong { fill: none; stroke: #1a73e8; stroke-width: 2.3; }
+      .flow-dash { fill: none; stroke: #a0acb8; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    </style>
+
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b98a5"/>
+    </marker>
+    <marker id="arwb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a73e8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" fill="#fbfcfd"/>
+
+  <!-- ================= header ================= -->
+  <g class="fnt">
+    <text x="40" y="46" class="h1">GCP Compliance Baseline</text>
+    <text x="40" y="70" class="sub">FedRAMP Rev 5 (Moderate / High) &#183; NIST SP 800-53 Rev 5 &#183; CIS GCP Foundations v3.0</text>
+    <rect x="905" y="28" width="255" height="48" rx="7" fill="#eef4fe" stroke="#c6dbfb"/>
+    <text x="921" y="48" class="lbl" fill="#1a5fb4">var.fedramp_baseline</text>
+    <text x="921" y="65" class="tiny" fill="#4a6a92">moderate &#8594; dry-run, 90d keys, 1y retention</text>
+    <text x="1090" y="65" class="tiny" fill="#4a6a92">high &#8594; enforced, HSM, 7y</text>
+  </g>
+
+  <!-- ================= control plane band ================= -->
+  <g class="fnt">
+    <text x="40" y="106" class="zone">CONTROL PLANES &#183; ORGANIZATION SCOPED</text>
+
+    <!-- Org Policy -->
+    <rect x="40" y="118" width="360" height="150" rx="9" fill="#ffffff" stroke="#cfd8e1" stroke-width="1.5"/>
+    <rect x="40" y="118" width="360" height="30" rx="9" fill="#e8f0fe"/>
+    <rect x="40" y="139" width="360" height="9" fill="#e8f0fe"/>
+    <text x="56" y="139" class="box" fill="#174ea6">Organization Policy  &#183;  preventive</text>
+    <text x="56" y="169" class="small">17 constraints + 2 custom constraints</text>
+    <text x="56" y="187" class="tiny">iam.allowedPolicyMemberDomains &#183; disableServiceAccountKey*</text>
+    <text x="56" y="203" class="tiny">compute.requireOsLogin &#183; vmExternalIpAccess &#183; requireShieldedVm</text>
+    <text x="56" y="219" class="tiny">storage.uniformBucketLevelAccess &#183; publicAccessPrevention</text>
+    <text x="56" y="235" class="tiny">sql.restrictPublicIp &#183; run.allowedIngress &#183; gcp.resourceLocations</text>
+    <text x="56" y="251" class="tiny">gcp.restrictNonCmekServices &#183; custom.requirePrivateGkeNodes</text>
+
+    <!-- SCC -->
+    <rect x="420" y="118" width="360" height="150" rx="9" fill="#ffffff" stroke="#cfd8e1" stroke-width="1.5"/>
+    <rect x="420" y="118" width="360" height="30" rx="9" fill="#fce8e6"/>
+    <rect x="420" y="139" width="360" height="9" fill="#fce8e6"/>
+    <text x="436" y="139" class="box" fill="#a50e0e">Security Command Center  &#183;  detective</text>
+    <text x="436" y="169" class="small">Compliance Manager frameworks (native)</text>
+    <text x="436" y="187" class="tiny">CIS GCP Foundations v3.0 &#183; CIS CSC v8 &#183; CIS GKE 1.7</text>
+    <text x="436" y="207" class="small">Security Health Analytics custom modules</text>
+    <text x="436" y="225" class="tiny">keys without rotation &#183; full-scope instances &#183; unretained buckets</text>
+    <text x="436" y="245" class="small">Event Threat Detection &#183; org blocklist egress</text>
+    <text x="436" y="261" class="tiny" fill="#a50e0e">no FedRAMP framework exists &#8594; see docs/CROSSWALK.md</text>
+
+    <!-- Encryption -->
+    <rect x="800" y="118" width="360" height="150" rx="9" fill="#ffffff" stroke="#cfd8e1" stroke-width="1.5"/>
+    <rect x="800" y="118" width="360" height="30" rx="9" fill="#e6f4ea"/>
+    <rect x="800" y="139" width="360" height="9" fill="#e6f4ea"/>
+    <text x="816" y="139" class="box" fill="#0d652d">Cloud KMS  &#183;  foundational</text>
+    <text x="816" y="169" class="small">One key ring per data domain</text>
+    <text x="816" y="187" class="tiny">cmek-audit &#183; cmek-application &#183; cmek-analytics</text>
+    <text x="816" y="209" class="small">Rotation and protection from the baseline</text>
+    <text x="816" y="227" class="tiny">moderate: 90 days, SOFTWARE</text>
+    <text x="816" y="243" class="tiny">high: 30 days, HSM (FIPS 140-2 L3)</text>
+    <text x="816" y="261" class="tiny">admin role holds no encrypt/decrypt grant (AC-5)</text>
+  </g>
+
+  <!-- ================= hierarchy ================= -->
+  <g class="fnt">
+    <text x="40" y="308" class="zone">RESOURCE HIERARCHY</text>
+
+    <rect x="40" y="320" width="330" height="290" rx="9" fill="#ffffff" stroke="#cfd8e1" stroke-width="1.5"/>
+
+    <rect x="60" y="338" width="290" height="42" rx="6" fill="#f1f5f9" stroke="#cfd8e1"/>
+    <text x="76" y="356" class="box">organizations/123456789012</text>
+    <text x="76" y="372" class="tiny">org policies &#183; IAM audit config &#183; aggregated sinks</text>
+
+    <path d="M 84 380 L 84 412" class="flow" marker-end="url(#arw)"/>
+    <path d="M 84 380 L 84 472 L 100 472" class="flow" marker-end="url(#arw)"/>
+    <path d="M 84 380 L 84 532 L 100 532" class="flow" marker-end="url(#arw)"/>
+
+    <rect x="100" y="412" width="250" height="46" rx="6" fill="#e8f0fe" stroke="#a8c7fa"/>
+    <text x="116" y="431" class="box" fill="#174ea6">folder: baseline-prod</text>
+    <text x="116" y="448" class="tiny" fill="#3c6cb0">stricter CMEK override &#183; deletion protected</text>
+
+    <rect x="100" y="472" width="250" height="42" rx="6" fill="#f8f9fa" stroke="#dadce0"/>
+    <text x="116" y="491" class="box">folder: baseline-nonprod</text>
+    <text x="116" y="506" class="tiny">inherits every org constraint</text>
+
+    <rect x="100" y="532" width="250" height="42" rx="6" fill="#f8f9fa" stroke="#dadce0"/>
+    <text x="116" y="551" class="box">folder: baseline-sandbox</text>
+    <text x="116" y="566" class="tiny">same guardrails &#183; MEDIUM findings muted</text>
+
+    <text x="60" y="596" class="tiny" fill="#6d7883">deployment_scope = single_project drops this entire column</text>
+  </g>
+
+  <!-- ================= network ================= -->
+  <g class="fnt">
+    <text x="400" y="308" class="zone">NETWORK BOUNDARY</text>
+
+    <rect x="400" y="320" width="330" height="290" rx="9" fill="#ffffff" stroke="#cfd8e1" stroke-width="1.5"/>
+
+    <rect x="420" y="338" width="290" height="76" rx="6" fill="#f8f9fa" stroke="#dadce0"/>
+    <text x="436" y="357" class="box">VPC &#183; no auto subnets</text>
+    <text x="436" y="374" class="tiny">private Google Access &#183; flow logs, all metadata</text>
+    <text x="436" y="390" class="tiny">deny-all ingress 65534 &#183; deny-all egress 65534</text>
+    <text x="436" y="406" class="tiny">both rules logged (AU-12)</text>
+
+    <rect x="420" y="426" width="290" height="58" rx="6" fill="#f8f9fa" stroke="#dadce0"/>
+    <text x="436" y="445" class="box">Permitted paths only</text>
+    <text x="436" y="462" class="tiny">IAP 35.235.240.0/20 &#8594; tagged hosts (AC-17(3))</text>
+    <text x="436" y="478" class="tiny">egress &#8594; 199.36.153.4/30 restricted API VIP</text>
+
+    <rect x="420" y="496" width="290" height="46" rx="6" fill="#f8f9fa" stroke="#dadce0"/>
+    <text x="436" y="515" class="box">Cloud NAT &#183; Cloud DNS logging</text>
+    <text x="436" y="531" class="tiny">egress without external IPs &#183; CIS 2.12</text>
+
+    <rect x="420" y="554" width="290" height="42" rx="6" fill="#fef7e0" stroke="#f9d67a"/>
+    <text x="436" y="573" class="box" fill="#976800">VPC Service Controls perimeter</text>
+    <text x="436" y="588" class="tiny" fill="#8a6100">moderate: dry-run &#8212; high: enforced</text>
+  </g>
+
+  <!-- ================= log sink flow ================= -->
+  <g class="fnt">
+    <text x="760" y="308" class="zone">AUDIT LOG SINK FLOW</text>
+
+    <rect x="760" y="320" width="400" height="290" rx="9" fill="#ffffff" stroke="#cfd8e1" stroke-width="1.5"/>
+
+    <rect x="780" y="338" width="360" height="54" rx="6" fill="#f1f5f9" stroke="#cfd8e1"/>
+    <text x="796" y="357" class="box">Cloud Audit Logs &#183; every project</text>
+    <text x="796" y="374" class="tiny">ADMIN_READ + DATA_READ + DATA_WRITE on allServices</text>
+    <text x="796" y="388" class="tiny" fill="#a50e0e">no exempted_members &#183; largest cost line in the repo</text>
+
+    <path d="M 960 392 L 960 416" class="flow-strong" marker-end="url(#arwb)"/>
+    <text x="972" y="410" class="tiny" fill="#1a5fb4">aggregated, include_children</text>
+
+    <rect x="780" y="416" width="360" height="40" rx="6" fill="#e8f0fe" stroke="#a8c7fa"/>
+    <text x="796" y="441" class="box" fill="#174ea6">google_logging_organization_sink &#215; 2</text>
+
+    <path d="M 880 456 L 880 484" class="flow-strong" marker-end="url(#arwb)"/>
+    <path d="M 1040 456 L 1040 484" class="flow-strong" marker-end="url(#arwb)"/>
+
+    <rect x="780" y="484" width="180" height="70" rx="6" fill="#e6f4ea" stroke="#a3d5b4"/>
+    <text x="794" y="503" class="box" fill="#0d652d">GCS evidence bucket</text>
+    <text x="794" y="519" class="tiny" fill="#1c6b3a">locked retention (WORM)</text>
+    <text x="794" y="533" class="tiny" fill="#1c6b3a">CMEK &#183; UBLA &#183; PAP enforced</text>
+    <text x="794" y="547" class="tiny" fill="#1c6b3a">1y moderate / 7y high</text>
+
+    <rect x="972" y="484" width="168" height="70" rx="6" fill="#e6f4ea" stroke="#a3d5b4"/>
+    <text x="986" y="503" class="box" fill="#0d652d">BigQuery dataset</text>
+    <text x="986" y="519" class="tiny" fill="#1c6b3a">audit logs only, partitioned</text>
+    <text x="986" y="533" class="tiny" fill="#1c6b3a">CMEK &#183; expiry = retention</text>
+    <text x="986" y="547" class="tiny" fill="#1c6b3a">queryable for AU-6</text>
+
+    <path d="M 870 554 L 870 578 L 900 578" class="flow-dash" marker-end="url(#arw)"/>
+    <rect x="900" y="562" width="240" height="34" rx="6" fill="#f8f9fa" stroke="#dadce0"/>
+    <text x="914" y="583" class="small">access logs &#8594; self (AU-9, terminal case)</text>
+  </g>
+
+  <!-- ================= flows between planes ================= -->
+  <g class="fnt">
+    <path d="M 600 268 L 600 300" class="flow" marker-end="url(#arw)"/>
+    <text x="610" y="288" class="tiny">findings</text>
+
+    <path d="M 400 193 L 420 193" class="flow-dash"/>
+    <path d="M 780 193 L 800 193" class="flow-dash"/>
+  </g>
+
+  <!-- ================= assured workloads ================= -->
+  <g class="fnt">
+    <text x="40" y="648" class="zone">FEDRAMP BOUNDARY &#183; THE ONLY FIRST-PARTY FEDRAMP CONSTRUCT ON GCP</text>
+
+    <rect x="40" y="660" width="1120" height="92" rx="9" fill="#fef7e0" stroke="#f9d67a" stroke-width="1.5"/>
+    <text x="60" y="686" class="box" fill="#976800">Assured Workloads &#183; compliance_regime = FEDRAMP_MODERATE | FEDRAMP_HIGH</text>
+    <text x="60" y="708" class="small" fill="#7d5700">Restricts the service catalogue to FedRAMP-authorized services &#183; pins data location to US regions &#183; constrains which Google</text>
+    <text x="60" y="724" class="small" fill="#7d5700">support personnel may access the workload: US persons, US soil, background-checked (PS-3, PS-7 &#8212; unimplementable in Terraform).</text>
+    <text x="60" y="742" class="tiny" fill="#8a6100">Does NOT grant an ATO, does NOT assess NIST controls, does NOT apply retroactively. Every other module in this repo still has to exist.</text>
+  </g>
+
+  <!-- ================= footer ================= -->
+  <g class="fnt">
+    <text x="40" y="778" class="tiny">86 controls in controls/controls.yaml &#183; every claim resolves to a Terraform address that CI verifies &#183; plan-verified only, never applied against a real organization</text>
+  </g>
+</svg>

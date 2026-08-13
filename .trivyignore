@@ -1,0 +1,10 @@
+# Trivy findings accepted with a written reason. CI references this file, so an
+# empty-but-present file is deliberate: every suppression added here has to
+# justify itself in a comment, and an unexplained ignore is how a compliance
+# repo quietly stops being one.
+#
+# Format: one check ID per line, optionally with `exp:YYYY-MM-DD`.
+#
+# Currently empty. The two accepted static-analysis findings in this repo are
+# Checkov's CKV_GCP_43 and CKV_GCP_63, both suppressed inline at the resource
+# with a written reason rather than centrally here.
