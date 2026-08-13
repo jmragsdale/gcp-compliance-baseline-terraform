@@ -102,3 +102,20 @@ resolve; the ceiling is enforced instead by a `validation` block and by
 enforces the tighter 30-day High requirement Checkov has no concept of.
 CKV_GCP_63 fires because the access-log bucket logs to itself; a third bucket
 only moves the question, since it would then need its own access logs.
+
+## 2026-08-13 - First real `terraform validate`
+
+Root module and both examples validated clean against the real google provider
+on the first attempt - no schema errors, no deprecation warnings.
+
+That is a better result than the Azure repo got and it is worth being honest
+about why, because it is not because this code is better. The google provider's
+resource surface for org policies, log sinks and KMS is small and stable, while
+azurerm carries years of renamed arguments and superseded block types. The
+genuinely uncertain parts of this repo were never going to be caught by
+`validate` anyway: the SCC v2 resources and the Compliance Manager framework
+deployments are flagged `VERIFY BEFORE USE` precisely because schema validity
+says nothing about whether the API accepts them at apply time.
+
+Validate passing is a floor, not a ceiling. See "What is and is not verified"
+in the README for what this does and does not establish.
