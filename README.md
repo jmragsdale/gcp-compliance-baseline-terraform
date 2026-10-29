@@ -1,8 +1,62 @@
-# gcp-compliance-baseline-terraform
+<a id="gcp-compliance-baseline-terraform"></a>
+
+<a href="examples/single-project/README.md">
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/readme/header-mobile.png">
+  <img src="docs/assets/readme/header.png" width="1440" alt="GCP Compliance Baseline. A GCP governance reference with Terraform implementations, framework mappings, deployment examples and documented validation limits.">
+</picture>
+</a>
+
+<p>
+  <a href="examples/single-project/README.md"><strong>Start here ↗</strong></a> &nbsp; / &nbsp;
+  <a href="terraform/main.tf">Source</a> &nbsp; / &nbsp;
+  <a href="#project-guide">Project guide</a> &nbsp; / &nbsp;
+  <a href="https://github.com/jmragsdale">Profile</a>
+</p>
+
+A GCP governance reference with Terraform implementations, framework mappings, deployment examples and documented validation limits.
+
+## Explore the project
+
+Open a card for source, examples or supporting documentation.
+
+<p>
+<a href="CONTROLS.md">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/controls-dark.png">
+  <img src="docs/assets/readme/controls-light.png" width="360" alt="Inspect the control matrix. Trace framework mappings to the implementing resources.">
+</picture>
+</a>
+<a href="examples/single-project/README.md">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/examples-dark.png">
+  <img src="docs/assets/readme/examples-light.png" width="360" alt="Explore deployment examples. Review limited-scope setup before organization-wide configuration.">
+</picture>
+</a>
+<a href="terraform/main.tf">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/source-dark.png">
+  <img src="docs/assets/readme/source-light.png" width="360" alt="Read the Terraform source. Inspect infrastructure declarations and their configuration inputs.">
+</picture>
+</a>
+<a href="#validation-scope">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/limits-dark.png">
+  <img src="docs/assets/readme/limits-light.png" width="360" alt="Read what is verified. Review recorded checks and the unverified deployment limits.">
+</picture>
+</a>
+</p>
+
+## Project guide
 
 Terraform that brings a Google Cloud organization into alignment with FedRAMP Rev 5, NIST SP 800-53 Rev 5 and CIS GCP Foundations v3.0 — with a control matrix CI refuses to let you lie in.
 
+<details>
+<summary>Architecture diagram</summary>
+
 ![Architecture](gcp-compliance-baseline.svg)
+
+</details>
 
 ## 🎯 Overview
 
@@ -23,6 +77,9 @@ can provide, native CIS frameworks for continuous assessment, and an **authored
 crosswalk** ([`docs/CROSSWALK.md`](docs/CROSSWALK.md)) arguing from CIS to the
 NIST families FedRAMP baselines are built from. That crosswalk is labelled as
 authored on every page, because it is.
+
+<details>
+<summary>Architecture flow (text)</summary>
 
 ```
                      ORGANIZATION  organizations/123456789012
@@ -53,6 +110,8 @@ authored on every page, because it is.
                           FEDRAMP_MODERATE | FEDRAMP_HIGH
                           the only first-party FedRAMP construct on GCP
 ```
+
+</details>
 
 ## ✨ Features
 
@@ -116,6 +175,8 @@ to a numbered CIS GCP v3.0 control because CIS does not cover egress firewall
 rules, VPC Service Controls, CMEK enforcement, asset inventory, or anything
 Assured Workloads does. Those 50 controls are mapped to NIST and FedRAMP by
 hand, and every one of them says so in its `notes` field.
+
+<a id="validation-scope"></a>
 
 ## ⚠️ What is and is not verified
 
@@ -242,3 +303,10 @@ Things worth being able to say out loud about this repo:
 If this saved you a week of reading Google documentation, ⭐ the repo. If it
 saved you an argument with an assessor, open an issue and tell me which mapping
 you had to defend — that feedback is worth more than the star.
+
+<details>
+<summary>README visual assets</summary>
+
+[Artwork sources and regeneration notes](docs/assets/readme/README.md).
+
+</details>
